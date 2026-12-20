@@ -1,0 +1,247 @@
+/* Native Day Pass dialog. Loaded by master.blade.php; no iframe or second page layout. */
+
+            #headerDayPassModal {
+                position: fixed;
+                /* Center the dialog without stretching it from top to bottom. */
+                inset: auto;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: min(1030px, calc(100vw - 32px));
+                height: max-content;
+                max-width: none;
+                max-height: calc(100dvh - 32px);
+                margin: 0;
+                padding: 0;
+                border: 0;
+                border-radius: 18px;
+                background: #fff;
+                box-shadow: 0 28px 90px rgba(16,24,40,.24);
+                color: #101828;
+                overflow: hidden;
+            }
+            #headerDayPassModal::backdrop { background: rgba(15,23,42,.65); backdrop-filter: blur(3px); }
+            #headerDayPassModal .day-pass-shell { display: flex; flex-direction: column; min-height: 0; max-height: calc(100dvh - 32px); }
+            #headerDayPassModal .day-pass-modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 14px 20px; border-bottom: 1px solid #edf0f5; }
+            #headerDayPassModal .day-pass-modal-title { font-weight: 750; font-size: 18px; margin: 0 0 3px; }
+            #headerDayPassModal .day-pass-modal-description { font-size: 11px; color: #667085; line-height: 1.5; margin: 0; }
+            #headerDayPassModal .day-pass-modal-title-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--tenant-primary,#dc2626); background: color-mix(in srgb,var(--tenant-primary,#dc2626) 8%,white); }
+            #headerDayPassModal .day-pass-modal-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid #e4e7ec; border-radius: 10px; background: #f9fafb; cursor: pointer; }
+            #headerDayPassModal .day-pass-modal-close:hover { background: #f0f2f5; }
+            #headerDayPassModal .day-pass-modal-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; background: #fff; }
+            #headerDayPassModal .day-pass-modal-status { margin: 16px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 10px; color: #475467; font-size: 13px; text-align: center; }
+            #headerDayPassModal .day-pass-modal-status.is-error { background: #fff5f5; border-color: #f4c9cc; color: #ad2636; }
+            @media (max-width: 640px) {
+                #headerDayPassModal { width: 100vw; height: max-content; max-height: 100dvh; border-radius: 0; }
+                #headerDayPassModal .day-pass-shell { max-height: 100dvh; }
+                #headerDayPassModal .day-pass-modal-top { padding: 12px 15px; }
+                #headerDayPassModal .day-pass-modal-title { font-size: 17px; }
+                #headerDayPassModal .day-pass-modal-description { display: none; }
+            }
+
+/* Checkout form (scoped to the Day Pass modal) */
+.qp-page { max-width: 1120px; margin-inline: auto; }
+    .qp-hero { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 20px; }
+    .qp-kicker { display: inline-flex; align-items: center; gap: 7px; color: var(--tenant-primary,#2563eb); font-size: 12px; font-weight: 700; margin-bottom: 9px; }
+    .qp-hero h1 { font-size: clamp(21px,2.2vw,27px); font-weight: 760; line-height: 1.35; margin-bottom: 6px; }
+    .qp-hero p { color: #667085; font-size: 13px; line-height: 1.8; max-width: 630px; }
+    .qp-back { flex-shrink: 0; text-decoration: none; }
+    .qp-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 15px; }
+    .qp-card { min-width: 0; background: #fff; border: 1px solid #e5eaf0; border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(16,24,40,.03); }
+    .qp-card-header { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+    .qp-card-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #eef4ff; color: #345dae; font-size: 16px; flex-shrink: 0; }
+    .qp-card h2 { font-size: 16px; font-weight: 750; margin-bottom: 3px; }
+    .qp-hint { color: #667085; font-size: 12px; line-height: 1.6; }
+    .qp-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px; background: #f4f6f8; border-radius: 11px; margin-bottom: 17px; }
+    .qp-tab { flex: 1; min-width: 130px; border: 1px solid transparent; background: transparent; border-radius: 8px; font-weight: 650; font-size: 13px; cursor: pointer; padding: 10px 14px; color: #344054; }
+    .qp-tab[aria-pressed="true"] { background: #fff; border-color: #e2e6ed; box-shadow: 0 1px 4px rgba(16,24,40,.06); color: var(--tenant-primary,#2563eb); }
+    .qp-label { font-size: 13px; font-weight: 650; display: block; margin: 13px 0 7px; }
+    .qp-field { width: 100%; min-height: 43px; background: #fff; color: #101828; border: 1px solid #d0d5dd; border-radius: 9px; padding: 10px 12px; font-size: 13px; }
+    .qp-field:focus { outline: 2px solid color-mix(in srgb,var(--tenant-primary,#2563eb) 25%,transparent); outline-offset: 1px; border-color: var(--tenant-primary,#2563eb); }
+    .qp-field:disabled { background: #f9fafb; }
+    .qp-inline-fields { display: grid; grid-template-columns: minmax(112px,.85fr) minmax(0,1.65fr) minmax(112px,1fr); gap: 12px; align-items: end; }
+    .qp-inline-fields > div, .qp-payment-fields > div { min-width: 0; }
+    .qp-inline-fields .qp-field, .qp-payment-fields .qp-field { margin: 0; }
+    .qp-payment-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; }
+    .qp-country-code { direction: ltr; text-align: center; padding-inline: 6px; }
+    .qp-mobile { direction: ltr; text-align: left; }
+    .qp-field-note { font-size: 12px; color: #667085; padding-top: 7px; min-height: 23px; }
+    .qp-suggestions { border: 1px solid #e5eaf0; border-radius: 10px; margin-top: 7px; max-height: 235px; overflow-y: auto; box-shadow: 0 5px 14px rgba(16,24,40,.04); }
+    .qp-suggestion { display: block; text-align: start; background: #fff; border: 0; border-bottom: 1px solid #f0f2f5; padding: 11px 13px; width: 100%; cursor: pointer; }
+    .qp-suggestion:last-child { border-bottom: 0; }
+    .qp-suggestion:hover,.qp-suggestion:focus-visible { background: #f4f8ff; }
+    .qp-suggestion-name { display: block; color: #101828; font-size: 13px; font-weight: 700; }
+    .qp-selected { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; border: 1px solid #a8dfbf; background: #f1fbf5; border-radius: 11px; margin-top: 11px; }
+    .qp-selected strong { display: block; font-size: 13px; color: #185c36; }
+    .qp-change { border: 1px solid #c9d6ce; background: #fff; border-radius: 8px; padding: 8px 11px; cursor: pointer; font-size: 12px; font-weight: 650; flex-shrink: 0; }
+    .qp-summary { grid-column: 1 / -1; background: #fff; border: 1px solid #dce5ef; border-radius: 15px; padding: 18px 20px; }
+    .qp-summary h3 { font-size: 14px; font-weight: 750; margin-bottom: 14px; }
+    .qp-summary-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+    .qp-summary-item { min-width: 0; }
+    .qp-summary-item span { color: #667085; font-size: 12px; display: block; margin-bottom: 6px; }
+    .qp-summary-item strong { display: block; color: #101828; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .qp-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 3px 1px 0; }
+    .qp-footer-note { display: flex; gap: 7px; align-items: center; color: #667085; font-size: 12px; }
+    .qp-submit { min-width: 250px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 13px 24px; color: #fff; background: var(--tenant-primary,#2563eb); font-weight: 750; font-size: 13px; cursor: pointer; }
+    .qp-submit:disabled { opacity: .45; cursor: not-allowed; }
+    .qp-alert { padding: 14px 16px; border: 1px solid #f0c5c5; border-radius: 12px; color: #a12c2c; background: #fff5f5; margin-bottom: 14px; font-size: 13px; line-height: 1.75; }
+    .qp-success { padding: 24px; background: #fff; border: 1px solid #a1daba; border-radius: 16px; }
+    .qp-success-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #167e49; background: #e4f7eb; font-size: 22px; font-weight: bold; margin-bottom: 11px; }
+    .qp-success h2 { font-size: 18px; font-weight: 760; margin-bottom: 17px; color: #166c43; }
+    .qp-receipt { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 18px; background: #f5faf7; border-radius: 11px; margin-bottom: 18px; }
+    .qp-receipt div { min-width: 0; }
+    .qp-receipt span { color: #667085; display: block; font-size: 12px; margin-bottom: 6px; }
+    .qp-receipt strong { color: #185c36; font-size: 14px; overflow-wrap: anywhere; display: block; }
+    .qp-hide { display: none !important; }
+    @media(max-width:850px) {
+        .qp-hero { flex-direction: column; align-items: stretch; gap: 11px; }
+        .qp-grid { grid-template-columns: minmax(0,1fr); }
+        .qp-footer { grid-column: auto; }
+        .qp-summary { grid-column: auto; }
+    }
+    @media(max-width:560px) {
+        .qp-card { padding: 16px; }
+        .qp-inline-fields { grid-template-columns: minmax(98px,.8fr) minmax(0,1.4fr); }
+        .qp-inline-fields > div:last-child { grid-column: 1 / -1; }
+        .qp-payment-fields { grid-template-columns: minmax(0,1fr); gap: 2px; }
+        .qp-summary-grid,.qp-receipt { grid-template-columns: 1fr; }
+        .qp-footer { flex-direction: column; align-items: stretch; }
+        .qp-submit { min-width: 0; width: 100%; }
+    }
+
+/* Former embedded-layout grid styles, now shared with the master layout */
+.qp-page { width: 100%; max-width: none; margin: 0; padding: 0; }
+        .qp-hero { display: none; }
+        .qp-page .qp-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+            grid-template-areas: 'member payment' 'summary summary' 'footer footer';
+            gap: 0;
+            margin: 16px;
+            border: 1px solid #e6e8ee;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 4px 24px rgba(30, 41, 59, .035);
+            align-items: stretch;
+        }
+        .qp-page .qp-card { box-shadow: none; border: 0; border-radius: 0; padding: 20px 22px; background: transparent; }
+        .qp-page .qp-card:first-child { grid-area: member; border-inline-end: 1px solid #eef0f4; }
+        .qp-page .qp-card:nth-child(2) { grid-area: payment; }
+        .qp-page .qp-card-header { gap: 10px; margin-bottom: 13px; }
+        .qp-page .qp-card-icon { width: 33px; height: 33px; border-radius: 10px; }
+        .qp-page .qp-card h2 { font-size: 14px; margin: 0; }
+        .qp-page .qp-card-header .qp-hint { font-size: 11px; line-height: 1.5; margin-top: 4px; }
+        .qp-page .qp-tabs { margin-bottom: 13px; padding: 3px; gap: 3px; background: #f3f4f7; }
+        .qp-page .qp-tab { min-width: 0; padding: 9px 10px; font-size: 12px; border-radius: 8px; }
+        .qp-page .qp-label { font-size: 12px; font-weight: 700; margin: 9px 0 6px; }
+        .qp-page .qp-field { min-height: 40px; padding: 8px 10px; border-radius: 9px; font-size: 12px; background: #fff; }
+        .qp-page .qp-field:focus { outline: none; border-color: var(--tenant-primary,#d52a3c); box-shadow: 0 0 0 3px color-mix(in srgb,var(--tenant-primary,#d52a3c) 12%,transparent); }
+        .qp-page .qp-inline-fields { grid-template-columns: minmax(80px,.85fr) minmax(130px,1.6fr) minmax(85px,.92fr); gap: 9px; }
+        .qp-page .qp-payment-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+        .qp-page #qp-account-note { display: none; }
+        .qp-page #qp-existing-fields { position: relative; }
+        .qp-page .qp-field-note { min-height: 0; padding-top: 5px; font-size: 11px; }
+        .qp-page .qp-selected { padding: 9px 12px; margin-top: 8px; }
+        .qp-page .qp-suggestions { position: absolute; inset-inline: 0; top: calc(100% + 3px); z-index: 20; max-height: 215px; margin-top: 0; background: #fff; box-shadow: 0 12px 25px rgba(15,23,42,.12); }
+        /* Summary: full-width heading, balanced content, no cramped title column. */
+        .qp-page .qp-summary {
+            grid-area: summary;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: static;
+            padding: 13px 22px 15px;
+            border: 0;
+            border-top: 1px solid #eef0f4;
+            border-radius: 0;
+            background: #fafbfc;
+            min-width: 0;
+        }
+        .qp-page .qp-summary h3 {
+            margin: 0;
+            font-size: 12px;
+            color: #344054;
+            font-weight: 750;
+            line-height: 1.5;
+        }
+        .qp-page .qp-summary-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) minmax(0,.8fr);
+            gap: 0;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
+        }
+        .qp-page .qp-summary-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            min-width: 0;
+            padding: 0 15px;
+            border: 0;
+        }
+        .qp-page .qp-summary-item:first-child { padding-inline-start: 0; }
+        .qp-page .qp-summary-item + .qp-summary-item { border-inline-start: 1px solid #e6e8ee; }
+        .qp-page .qp-summary-item span {
+            margin: 0;
+            color: #7b8494;
+            font-size: 10.5px;
+            line-height: 1.5;
+        }
+        .qp-page .qp-summary-item strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.65;
+            color: #1f2937;
+            overflow-wrap: anywhere;
+        }
+        .qp-page .qp-summary-item:last-child strong {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--tenant-primary,#dc2626);
+            direction: ltr;
+            text-align: end;
+            unicode-bidi: isolate;
+        }
+        .qp-page .qp-footer { grid-area: footer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 22px; border-top: 1px solid #eef0f4; background: #fff; border-radius: 0 0 16px 16px; position: sticky; bottom: 0; z-index: 5; }
+        .qp-page .qp-footer-note { max-width: 430px; margin: 0; font-size: 10.5px; line-height: 1.6; }
+        .qp-page .qp-submit { min-width: 235px; min-height: 43px; padding: 11px 17px; font-size: 12px; border-radius: 10px; box-shadow: 0 3px 9px color-mix(in srgb,var(--tenant-primary,#dc2626) 18%,transparent); }
+        .qp-page .qp-submit:not(:disabled):hover { filter: brightness(.94); }
+        .qp-page .qp-alert { margin: 12px 16px 0; }
+        .qp-page .qp-success { margin: 22px; }
+        @media (max-width: 880px) {
+            .qp-page .qp-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: 'member' 'payment' 'summary' 'footer'; }
+            .qp-page .qp-card:first-child { border-inline-end: 0; border-bottom: 1px solid #eef0f4; }
+            .qp-page .qp-footer { position: static; }
+            .qp-page .qp-summary-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+        }
+        @media (max-width: 560px) {
+            .qp-page .qp-grid { margin: 10px; }
+            .qp-page .qp-card { padding: 15px; }
+            .qp-page .qp-inline-fields { grid-template-columns: minmax(80px,.8fr) minmax(0,1.5fr); gap: 8px; }
+            .qp-page .qp-inline-fields > div:last-child { grid-column: 1 / -1; }
+            .qp-page .qp-payment-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+            .qp-page .qp-summary { padding: 13px 15px; gap: 9px; }
+            .qp-page .qp-summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 10px; }
+            .qp-page .qp-summary-item { padding: 0 10px; }
+            .qp-page .qp-summary-item:nth-child(2) { padding-inline-end: 0; }
+            .qp-page .qp-summary-item:last-child { grid-column: 1 / -1; padding: 10px 0 0; border-inline-start: 0; border-top: 1px solid #e6e8ee; }
+            .qp-page .qp-summary-item:last-child strong { text-align: right; }
+            .qp-page .qp-footer { flex-direction: column; padding: 12px 15px; gap: 8px; align-items: stretch; }
+            .qp-page .qp-submit { width: 100%; min-width: 0; }
+            .qp-page .qp-footer-note { text-align: center; justify-content: center; }
+            .qp-page .qp-success { margin: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .qp-page * { scroll-behavior: auto !important; } }
+
+/* Containment within the modal, never global page/iframe scroll styles */
+#headerDayPassModal .qp-page { width: 100%; max-width: none; padding: 0; margin: 0; }
+#headerDayPassModal .qp-page .qp-grid { margin: 10px 14px 14px; }
+#headerDayPassModal .qp-page .qp-footer { position: static; }
+#headerDayPassModal .day-pass-modal-body:focus { outline: none; }
+@media (max-width: 640px) {
+    #headerDayPassModal .qp-page .qp-grid { margin: 8px; }
+    #headerDayPassModal .day-pass-modal-body { max-height: calc(100dvh - 62px); }
+}

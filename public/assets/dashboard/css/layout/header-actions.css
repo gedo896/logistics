@@ -1,0 +1,130 @@
+/* Unified header actions — preserve original icon glyphs and use the tenant red theme. */
+#header .gym-header-action {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    gap: 0;
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+    background-color: transparent !important;
+    color: var(--secondary-foreground, #64748b) !important;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+/* KeenIcons (original settings, QR scanner and branch icon), plus the existing Day Pass SVG. */
+#header .gym-header-action > i,
+#header .gym-header-action > i::before {
+    font-size: 20px;
+    line-height: 1;
+    color: inherit !important;
+}
+
+#header .gym-header-action > svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
+/* Hover, keyboard focus and current destination use exactly one active style. */
+#header .gym-header-action:hover,
+#header .gym-header-action:focus-visible,
+#header .gym-header-action.is-active,
+#header .gym-header-action[aria-current="page"],
+#header .gym-header-branch:hover > .gym-header-action,
+#header .gym-header-branch:focus-within > .gym-header-action,
+#header .gym-header-branch:has([data-kt-dropdown-toggle][aria-expanded="true"]) > .gym-header-action,
+body:has(#headerDayPassModal[open]) #header [data-day-pass-modal-trigger] {
+    background-color: color-mix(in srgb, var(--tenant-primary, #dc2626) 12%, transparent) !important;
+    color: var(--tenant-primary, #dc2626) !important;
+}
+
+#header .gym-header-action:focus-visible {
+    outline: 2px solid var(--tenant-primary, #dc2626);
+    outline-offset: 2px;
+}
+
+#header .gym-header-branch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header .gym-header-action { transition: none; }
+}
+
+/* Explicitly color the original KeenIcons and ticket SVG, not just the button. */
+#header .gym-header-action:is(:hover, :focus-visible, .is-active, [aria-current="page"]) > i,
+#header .gym-header-action:is(:hover, :focus-visible, .is-active, [aria-current="page"]) > i::before,
+#header .gym-header-action:is(:hover, :focus-visible, .is-active, [aria-current="page"]) > svg,
+#header .gym-header-branch:hover .gym-header-action > i,
+#header .gym-header-branch:hover .gym-header-action > i::before,
+body:has(#headerDayPassModal[open]) #header [data-day-pass-modal-trigger] > svg {
+    color: var(--tenant-primary, #dc2626) !important;
+    stroke: currentColor;
+}
+
+/* Day Pass ticket: make the actual glyph red on hover/focus, including paths. */
+#header [data-day-pass-modal-trigger]:is(:hover, :focus-visible) svg,
+#header [data-day-pass-modal-trigger]:is(:hover, :focus-visible) svg path,
+body:has(#headerDayPassModal[open]) #header [data-day-pass-modal-trigger] svg path {
+    stroke: var(--tenant-primary, #dc2626) !important;
+}
+
+/* Shared branded tooltips: settings, day pass, QR scanner, and branches. */
+#header .gym-header-action[data-gym-tooltip] {
+    position: relative;
+}
+
+#header .gym-header-action[data-gym-tooltip]::after {
+    content: attr(data-gym-tooltip);
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    z-index: 2000;
+    transform: translate(-50%, -4px);
+    padding: 7px 11px;
+    border-radius: 6px;
+    background-color: var(--tenant-primary, #dc2626);
+    color: #fff;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    direction: rtl;
+    text-align: center;
+    /* Keep the Day Pass label identical to the other header tooltips. */
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
+}
+
+#header .gym-header-action[data-gym-tooltip]:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header .gym-header-action[data-gym-tooltip]::after {
+        transition: none;
+    }
+}

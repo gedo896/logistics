@@ -1,0 +1,109 @@
+/*
+|--------------------------------------------------------------------------
+| Application Footer
+|--------------------------------------------------------------------------
+*/
+
+.app-footer {
+    margin-top: auto;
+
+    border-top: 1px solid var(--app-border-soft);
+
+    background: var(--app-surface-background);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Footer Container
+|--------------------------------------------------------------------------
+*/
+
+.app-footer-container {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin-inline: 0 !important;
+
+    padding-inline: 24px !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Footer Inner
+|--------------------------------------------------------------------------
+*/
+
+.app-footer-inner {
+    min-height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-block: 14px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Copyright
+|--------------------------------------------------------------------------
+*/
+
+.app-footer-copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    color: var(--app-text-muted);
+
+    font-size: 12.5px;
+    line-height: 1.6;
+    font-weight: 400;
+
+    text-align: center;
+}
+
+.app-footer-brand {
+    color: var(--app-text-secondary);
+
+    font-weight: 600;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Gutters
+|--------------------------------------------------------------------------
+*/
+
+@media (min-width: 1600px) {
+
+    .app-footer-container {
+        padding-inline: 30px !important;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .app-footer-container {
+        padding-inline: 20px !important;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .app-footer-container {
+        padding-inline: 14px !important;
+    }
+
+    .app-footer-inner {
+        min-height: 56px;
+
+        padding-block: 12px;
+    }
+}

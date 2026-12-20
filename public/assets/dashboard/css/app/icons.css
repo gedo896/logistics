@@ -1,0 +1,158 @@
+/* ==========================================================================
+   SVG Icons
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Base SVG Icon
+|--------------------------------------------------------------------------
+*/
+
+.app-svg-icon {
+    width: 24px;
+    height: 24px;
+
+    display: inline-block;
+    flex-shrink: 0;
+
+    color: var(--tenant-primary);
+
+    fill: currentColor;
+
+    vertical-align: middle;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| SVG Sprite
+|--------------------------------------------------------------------------
+*/
+
+.app-svg-icon use {
+    fill: currentColor;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Icon Sizes
+|--------------------------------------------------------------------------
+*/
+
+.app-svg-icon-xs {
+    width: 14px;
+    height: 14px;
+}
+
+.app-svg-icon-sm {
+    width: 18px;
+    height: 18px;
+}
+
+.app-svg-icon-md {
+    width: 24px;
+    height: 24px;
+}
+
+.app-svg-icon-lg {
+    width: 28px;
+    height: 28px;
+}
+
+.app-svg-icon-xl {
+    width: 32px;
+    height: 32px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Theme Colors
+|--------------------------------------------------------------------------
+*/
+
+.app-svg-icon-primary {
+    color: var(--tenant-primary);
+}
+
+.app-svg-icon-secondary {
+    color: var(--tenant-secondary);
+}
+
+.app-svg-icon-accent {
+    color: var(--tenant-accent);
+}
+
+.app-svg-icon-inherit {
+    color: inherit;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Toolbar Icons
+|--------------------------------------------------------------------------
+*/
+
+.app-toolbar-icon .app-svg-icon {
+    width: 24px;
+    height: 24px;
+
+    color: var(--tenant-primary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar Icons
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-icon-box .app-svg-icon {
+    width: 20px;
+    height: 20px;
+
+    color: inherit;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar Parent Icons
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-parent-icon .app-svg-icon {
+    width: 20px;
+    height: 20px;
+
+    color: inherit;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar Menu States
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-parent-link:hover .app-svg-icon,
+.sidebar-parent-link:focus .app-svg-icon,
+.sidebar-parent-link.active .app-svg-icon,
+.kt-menu-item.active .app-svg-icon {
+    color: inherit;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Utility
+|--------------------------------------------------------------------------
+*/
+
+.app-svg-icon-center {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

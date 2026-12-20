@@ -1,0 +1,2737 @@
+/*
+|--------------------------------------------------------------------------
+| SIDEBAR CSS
+|--------------------------------------------------------------------------
+|
+| Sidebar structure:
+|
+|   01 - Variables / Shell
+|   02 - Drawer
+|   03 - Header / Brand
+|   04 - Content / Menu
+|   05 - Icons
+|   06 - Menu States
+|   07 - Accordion / Submenu
+|   08 - Dark Mode
+|   09 - Collapsed Sidebar
+|   10 - Collapsed Hover Expand
+|   11 - Mobile
+|   12 - Direction / Support
+|
+*/
+
+
+/* ==========================================================================
+   SECTION 01 - VARIABLES / SHELL - START
+   ========================================================================== */
+
+.sidebar-shell {
+    /*
+    |--------------------------------------------------------------------------
+    | Base
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-accent: var(--color-accent, var(--accent, #f1f1f4));
+    --sidebar-border: var(--color-border, var(--border, #e4e6ef));
+
+    --sidebar-bg:
+        var(
+            --tenant-sidebar-bg,
+            var(--color-background, var(--background, #ffffff))
+        );
+
+    --sidebar-text:
+        var(
+            --tenant-sidebar-text,
+            var(--color-foreground, var(--foreground, #252f4a))
+        );
+
+    --sidebar-muted:
+        var(
+            --color-muted-foreground,
+            var(--muted-foreground, #78829d)
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Brand
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-brand-primary:
+        var(--tenant-primary, #6d4aff);
+
+    --sidebar-brand-primary-light:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 55%,
+            #ffffff
+        );
+
+    --sidebar-brand-primary-medium:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 80%,
+            #ffffff
+        );
+
+    --sidebar-brand-text:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 88%,
+            #111827
+        );
+
+    --sidebar-brand-text-hover:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 82%,
+            #111827
+        );
+
+    --sidebar-brand-arrow:
+        var(--sidebar-brand-primary);
+
+    --sidebar-brand-bullet:
+        var(--sidebar-brand-primary);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Brand Name
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-brand-name-color:
+        var(--sidebar-brand-primary);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Hover
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-hover-bg-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 3%,
+            #ffffff
+        );
+
+    --sidebar-hover-bg-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 7%,
+            #ffffff
+        );
+
+    --sidebar-hover-border:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 18%,
+            #ffffff
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Active
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-active-bg-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 3%,
+            #ffffff
+        );
+
+    --sidebar-active-bg-middle:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 6%,
+            #ffffff
+        );
+
+    --sidebar-active-bg-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 10%,
+            #ffffff
+        );
+
+    --sidebar-active-border:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 20%,
+            #ffffff
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Submenu
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-submenu-hover-bg:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 4%,
+            #ffffff
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Collapsed
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-collapsed-active-bg:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 8%,
+            #ffffff
+        );
+
+    --sidebar-collapsed-active-border:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 22%,
+            #ffffff
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shadows
+    |--------------------------------------------------------------------------
+    */
+
+    --sidebar-brand-shadow-soft:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 5%,
+            transparent
+        );
+
+    --sidebar-brand-shadow:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 22%,
+            transparent
+        );
+
+    --sidebar-brand-shadow-active:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 30%,
+            transparent
+        );
+
+    --sidebar-active-shadow:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 8%,
+            transparent
+        );
+
+    --sidebar-collapsed-shadow:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 9%,
+            transparent
+        );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Shell
+    |--------------------------------------------------------------------------
+    */
+
+    position: fixed;
+    inset-block: 0;
+    z-index: 20;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+
+    background: var(--sidebar-bg);
+
+    border-inline-end: 1px solid var(--sidebar-border);
+
+    --kt-drawer-enable: true;
+}
+
+@media (min-width: 1024px) {
+    .sidebar-shell {
+        display: flex;
+
+        --kt-drawer-enable: false;
+    }
+}
+
+
+/* ==========================================================================
+   SECTION 01 - VARIABLES / SHELL - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 02 - DRAWER - START
+   ========================================================================== */
+
+.sidebar-shell.kt-drawer {
+    display: flex;
+}
+
+.sidebar-drawer {
+    top: 0;
+    bottom: 0;
+}
+
+
+/* ==========================================================================
+   SECTION 02 - DRAWER - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 03 - HEADER / BRAND - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Header
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-header {
+    position: relative;
+
+    display: none;
+    align-items: center;
+    flex-shrink: 0;
+
+    width: 100%;
+    min-height: 80px;
+
+    padding: 10px 14px;
+
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+@media (min-width: 1024px) {
+    .sidebar-header {
+        display: flex;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Logo Wrapper
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    overflow: hidden;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Mark
+|--------------------------------------------------------------------------
+|
+| Same visual identity as Member QR:
+| - Dark background
+| - White outer border
+| - Tenant primary accent
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-mark {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 8px;
+
+    border: 4px solid #ffffff;
+    border-radius: 16px;
+
+    background: #182026;
+
+    box-shadow:
+        0 0 0 1px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 16%,
+            transparent
+        ),
+        0 4px 12px rgb(15 23 42 / 14%);
+
+    overflow: hidden;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Tenant Accent
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-mark::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 4px;
+    z-index: 1;
+
+    border: 2px solid var(--sidebar-brand-primary);
+    border-radius: 10px;
+
+    pointer-events: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Highlight
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-mark::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 6px;
+    z-index: 0;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(255 255 255 / 7%) 0%,
+            transparent 55%
+        );
+
+    pointer-events: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Image
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-mark img {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 34px;
+    max-height: 34px;
+
+    object-fit: contain;
+
+    transition: transform .18s ease;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Hover
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand:hover .sidebar-brand-mark {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 0 0 1px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 25%,
+            transparent
+        ),
+        0 6px 16px rgb(15 23 42 / 18%);
+}
+
+.sidebar-brand:hover .sidebar-brand-mark img {
+    transform: scale(1.04);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Content
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 2px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Gym Name
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-name {
+    display: block;
+
+    max-width: 165px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: .95rem;
+    line-height: 1.3;
+    font-weight: 700;
+
+    color: var(--sidebar-brand-name-color);
+
+    transition: none;
+}
+
+.sidebar-brand:hover .sidebar-brand-name {
+    color: var(--sidebar-brand-name-color);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Subtitle
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-brand-subtitle {
+    display: block;
+
+    max-width: 165px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: .72rem;
+    line-height: 1.05rem;
+    font-weight: 500;
+
+    letter-spacing: .035em;
+
+    color: var(--sidebar-muted);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Sidebar Toggle
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-toggle {
+    position: absolute;
+
+    inset-inline-start: 100%;
+    top: 50%;
+    z-index: 40;
+
+    width: 30px;
+    height: 30px;
+
+    transform: translate(-50%, -50%);
+}
+
+.sidebar-toggle-icon {
+    transition: transform .3s ease;
+}
+
+.kt-sidebar-collapse .sidebar-toggle-icon {
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================================================
+   SECTION 03 - HEADER / BRAND - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 04 - CONTENT / MENU - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Content
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-content {
+    display: flex;
+
+    flex-grow: 1;
+    flex-shrink: 0;
+
+    min-height: 0;
+
+    padding-block: 1.25rem;
+    padding-inline-end: .5rem;
+}
+
+.sidebar-scrollable {
+    display: flex;
+
+    flex-grow: 1;
+    flex-shrink: 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding-inline-start: .5rem;
+    padding-inline-end: .25rem;
+}
+
+@media (min-width: 1024px) {
+    .sidebar-scrollable {
+        padding-inline-start: 1.25rem;
+        padding-inline-end: .75rem;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Menu
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    min-width: 0;
+
+    gap: .25rem;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Menu Title
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-title {
+    min-width: 0;
+
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+
+    color: var(--sidebar-text);
+
+    transition:
+        color .15s ease,
+        font-weight .15s ease;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Menu Links
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-link,
+.sidebar-parent-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    gap: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    transition:
+        background-color .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        transform .18s ease;
+}
+
+.sidebar-link {
+    padding: 5px 9px;
+}
+
+.sidebar-parent-link {
+    flex-grow: 1;
+
+    padding: 5px 8px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   SECTION 04 - CONTENT / MENU - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 05 - ICONS - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Normal Icons
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-icon,
+.sidebar-parent-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 20px;
+
+    width: 20px;
+
+    color: var(--sidebar-muted);
+}
+
+.sidebar-icon > i,
+.sidebar-parent-icon > i {
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.sidebar-icon > .app-svg-icon,
+.sidebar-parent-icon > .app-svg-icon {
+    width: 20px;
+    height: 20px;
+
+    display: block;
+    flex-shrink: 0;
+
+    color: currentColor;
+    fill: currentColor;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Icon Box
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-icon-box {
+    --sidebar-icon-from: #3b82f6;
+    --sidebar-icon-to: #2563eb;
+
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 34px;
+
+    border:
+        1px solid
+        color-mix(
+            in srgb,
+            var(--sidebar-icon-to) 22%,
+            #ffffff
+        );
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: var(--sidebar-icon-to);
+
+    box-shadow:
+        0 2px 5px rgb(15 23 42 / 5%);
+
+    overflow: hidden;
+
+    transition:
+        transform .18s ease,
+        background .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease,
+        color .18s ease;
+}
+
+.sidebar-icon-box::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgb(255 255 255 / 28%),
+            transparent 55%
+        );
+
+    pointer-events: none;
+}
+
+.sidebar-icon-box > i,
+.sidebar-icon-box > .app-svg-icon {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--sidebar-icon-to) !important;
+}
+
+.sidebar-icon-box > i {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.sidebar-icon-box > .app-svg-icon {
+    width: 20px;
+    height: 20px;
+
+    fill: currentColor;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Multicolor Palette
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-icon-blue {
+    --sidebar-icon-from: #42a5ff;
+    --sidebar-icon-to: #1674ea;
+}
+
+.sidebar-icon-cyan {
+    --sidebar-icon-from: #22c1ee;
+    --sidebar-icon-to: #078ccb;
+}
+
+.sidebar-icon-emerald {
+    --sidebar-icon-from: #25dca0;
+    --sidebar-icon-to: #00a76f;
+}
+
+.sidebar-icon-amber {
+    --sidebar-icon-from: #ffb52e;
+    --sidebar-icon-to: #f18700;
+}
+
+.sidebar-icon-orange {
+    --sidebar-icon-from: #fb923c;
+    --sidebar-icon-to: #ea580c;
+}
+
+.sidebar-icon-red {
+    --sidebar-icon-from: #ff666b;
+    --sidebar-icon-to: #ef3038;
+}
+
+.sidebar-icon-pink {
+    --sidebar-icon-from: #f75ca7;
+    --sidebar-icon-to: #d91b6c;
+}
+
+.sidebar-icon-violet {
+    --sidebar-icon-from: #9c6cff;
+    --sidebar-icon-to: #7047eb;
+}
+
+.sidebar-icon-indigo {
+    --sidebar-icon-from: #7075f7;
+    --sidebar-icon-to: #4338ca;
+}
+
+.sidebar-icon-slate {
+    --sidebar-icon-from: #718096;
+    --sidebar-icon-to: #475569;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Icon Style
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell[data-icon-style="brand"] .sidebar-icon-box {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 62%,
+            #ffffff
+        ) !important;
+
+    --sidebar-icon-to:
+        var(--sidebar-brand-primary) !important;
+}
+
+.sidebar-shell[data-icon-style="brand"] .sidebar-icon:not(.sidebar-icon-box),
+.sidebar-shell[data-icon-style="brand"] .sidebar-parent-icon {
+    color: var(--sidebar-brand-primary);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Normal Icon Appearance
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell[data-icon-style="brand"] .sidebar-icon-box,
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-box {
+    background:
+        color-mix(
+            in srgb,
+            var(--sidebar-icon-to) 2.5%,
+            #ffffff
+        );
+
+    border-color:
+        color-mix(
+            in srgb,
+            var(--sidebar-icon-to) 14%,
+            #ffffff
+        );
+
+    box-shadow:
+        0 1px 3px rgb(15 23 42 / 4%);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Shades Icon Style
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon:not(.sidebar-icon-box),
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-parent-icon {
+    color: var(--sidebar-brand-primary);
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-blue {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 62%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        var(--sidebar-brand-primary);
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-cyan {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 54%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 88%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-emerald {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 48%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 82%,
+            #ffffff
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-amber {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 58%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 84%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-orange {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 52%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 92%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-red {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 68%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 96%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-pink {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 46%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 78%,
+            #ffffff
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-violet {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 64%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 90%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-indigo {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 56%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 86%,
+            #111827
+        );
+}
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-slate {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 44%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 74%,
+            #111827
+        );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Brand Shades Fallback
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell[data-icon-style="brand_shades"] .sidebar-icon-box:not(
+    .sidebar-icon-blue,
+    .sidebar-icon-cyan,
+    .sidebar-icon-emerald,
+    .sidebar-icon-amber,
+    .sidebar-icon-orange,
+    .sidebar-icon-red,
+    .sidebar-icon-pink,
+    .sidebar-icon-violet,
+    .sidebar-icon-indigo,
+    .sidebar-icon-slate
+) {
+    --sidebar-icon-from:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 62%,
+            #ffffff
+        );
+
+    --sidebar-icon-to:
+        var(--sidebar-brand-primary);
+}
+
+
+/* ==========================================================================
+   SECTION 05 - ICONS - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 06 - MENU STATES - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Hover
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-link:hover,
+.sidebar-parent-link:hover {
+    background:
+        linear-gradient(
+            90deg,
+            var(--sidebar-hover-bg-from) 0%,
+            var(--sidebar-hover-bg-to) 100%
+        );
+
+    border-color: var(--sidebar-hover-border);
+
+    box-shadow:
+        0 2px 7px var(--sidebar-brand-shadow-soft);
+}
+
+.sidebar-link:hover::before,
+.sidebar-parent-link:hover::before {
+    content: "";
+
+    position: absolute;
+
+    inset-inline-start: 0;
+
+    top: 8px;
+    bottom: 8px;
+
+    width: 3px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--sidebar-brand-primary-light),
+            var(--sidebar-brand-primary)
+        );
+
+    box-shadow:
+        0 0 7px var(--sidebar-brand-shadow);
+}
+
+.sidebar-link:hover .sidebar-title,
+.sidebar-parent-link:hover .sidebar-title {
+    color: var(--sidebar-brand-text-hover);
+
+    font-weight: 600;
+}
+
+.sidebar-link:hover .sidebar-icon:not(.sidebar-icon-box),
+.sidebar-parent-link:hover .sidebar-icon:not(.sidebar-icon-box) {
+    color: var(--sidebar-brand-text-hover);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Active Main Menu
+|--------------------------------------------------------------------------
+*/
+
+.kt-menu-item.active > .sidebar-link {
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--sidebar-active-bg-from) 0%,
+            var(--sidebar-active-bg-middle) 55%,
+            var(--sidebar-active-bg-to) 100%
+        );
+
+    border-color: var(--sidebar-active-border);
+
+    box-shadow:
+        0 3px 10px var(--sidebar-active-shadow),
+        inset 0 1px 0 rgb(255 255 255 / 88%);
+}
+
+.kt-menu-item.active > .sidebar-link::before {
+    content: "";
+
+    position: absolute;
+
+    inset-inline-start: -1px;
+
+    top: 5px;
+    bottom: 5px;
+
+    width: 4px;
+
+    border-radius: 0 5px 5px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--sidebar-brand-primary-medium) 0%,
+            var(--sidebar-brand-primary) 100%
+        );
+
+    box-shadow:
+        0 0 8px var(--sidebar-brand-shadow-active);
+}
+
+.kt-menu-item.active > .sidebar-link .sidebar-title {
+    color: var(--sidebar-brand-text);
+
+    font-weight: 600;
+}
+
+.kt-menu-item.active > .sidebar-link .sidebar-icon:not(.sidebar-icon-box) {
+    color: var(--sidebar-brand-text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Open Accordion Parent
+|--------------------------------------------------------------------------
+*/
+
+.kt-menu-item.here > .sidebar-parent-link {
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--sidebar-hover-bg-from) 0%,
+            var(--sidebar-hover-bg-to) 100%
+        );
+
+    border-color: var(--sidebar-hover-border);
+
+    box-shadow:
+        0 2px 7px var(--sidebar-brand-shadow-soft);
+}
+
+.kt-menu-item.here > .sidebar-parent-link::before {
+    content: "";
+
+    position: absolute;
+
+    inset-inline-start: 0;
+
+    top: 8px;
+    bottom: 8px;
+
+    width: 3px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--sidebar-brand-primary-light),
+            var(--sidebar-brand-primary)
+        );
+
+    box-shadow:
+        0 0 7px var(--sidebar-brand-shadow);
+}
+
+.kt-menu-item.here > .sidebar-parent-link .sidebar-title {
+    color: var(--sidebar-brand-text-hover);
+
+    font-weight: 600;
+}
+
+.kt-menu-item.here > .sidebar-parent-link .sidebar-arrow {
+    color: var(--sidebar-brand-arrow);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Colored Icon Hover
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell:not([data-icon-style="brand"]) .sidebar-link:hover .sidebar-icon-box,
+.sidebar-shell:not([data-icon-style="brand"]) .sidebar-parent-link:hover .sidebar-icon-box {
+    background:
+        linear-gradient(
+            145deg,
+            var(--sidebar-icon-from) 0%,
+            var(--sidebar-icon-to) 100%
+        );
+
+    border-color: rgb(255 255 255 / 22%);
+
+    transform:
+        translateY(-1px)
+        scale(1.04);
+
+    box-shadow:
+        0 4px 10px rgb(15 23 42 / 9%),
+        0 0 0 3px
+        color-mix(
+            in srgb,
+            var(--sidebar-icon-to) 8%,
+            transparent
+        );
+}
+
+.sidebar-shell[data-icon-style="brand"] .sidebar-link:hover .sidebar-icon-box,
+.sidebar-shell[data-icon-style="brand"] .sidebar-parent-link:hover .sidebar-icon-box {
+    --sidebar-icon-from:
+        var(--sidebar-brand-primary-medium) !important;
+
+    --sidebar-icon-to:
+        var(--sidebar-brand-primary) !important;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--sidebar-brand-primary-medium) 0%,
+            var(--sidebar-brand-primary) 100%
+        ) !important;
+
+    border-color: rgb(255 255 255 / 22%);
+
+    transform:
+        translateY(-1px)
+        scale(1.04);
+
+    box-shadow:
+        0 4px 10px rgb(15 23 42 / 8%),
+        0 0 0 3px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 8%,
+            transparent
+        );
+}
+
+.sidebar-link:hover .sidebar-icon-box > i,
+.sidebar-parent-link:hover .sidebar-icon-box > i,
+.sidebar-link:hover .sidebar-icon-box > .app-svg-icon,
+.sidebar-parent-link:hover .sidebar-icon-box > .app-svg-icon {
+    color: #ffffff !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Colored Icon Active / Open
+|--------------------------------------------------------------------------
+*/
+
+.kt-menu-item.active > .sidebar-link .sidebar-icon-box,
+.kt-menu-item.active > .sidebar-parent-link .sidebar-icon-box,
+.kt-menu-item.here > .sidebar-parent-link .sidebar-icon-box {
+    background:
+        linear-gradient(
+            145deg,
+            var(--sidebar-brand-primary-medium) 0%,
+            var(--sidebar-brand-primary) 100%
+        );
+
+    border-color: rgb(255 255 255 / 22%);
+
+    transform:
+        translateY(-1px)
+        scale(1.04);
+
+    box-shadow:
+        0 4px 10px rgb(15 23 42 / 8%),
+        0 0 0 3px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 9%,
+            transparent
+        );
+}
+
+.kt-menu-item.active > .sidebar-link .sidebar-icon-box > i,
+.kt-menu-item.active > .sidebar-parent-link .sidebar-icon-box > i,
+.kt-menu-item.here > .sidebar-parent-link .sidebar-icon-box > i,
+.kt-menu-item.active > .sidebar-link .sidebar-icon-box > .app-svg-icon,
+.kt-menu-item.active > .sidebar-parent-link .sidebar-icon-box > .app-svg-icon,
+.kt-menu-item.here > .sidebar-parent-link .sidebar-icon-box > .app-svg-icon {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   SECTION 06 - MENU STATES - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 07 - ACCORDION / SUBMENU - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Accordion Arrow
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    width: 20px;
+
+    margin-inline-start: auto;
+
+    color: var(--sidebar-muted);
+
+    transition:
+        color .15s ease,
+        transform .15s ease;
+}
+
+.sidebar-arrow-plus {
+    display: inline-flex;
+}
+
+.sidebar-arrow-minus {
+    display: none;
+}
+
+.sidebar-arrow-plus i,
+.sidebar-arrow-minus i {
+    font-size: 11px;
+}
+
+.kt-menu-item.show > .sidebar-parent-link .sidebar-arrow-plus {
+    display: none;
+}
+
+.kt-menu-item.show > .sidebar-parent-link .sidebar-arrow-minus {
+    display: inline-flex;
+}
+
+.sidebar-parent-link:hover .sidebar-arrow,
+.kt-menu-item.here > .sidebar-parent-link .sidebar-arrow {
+    color: var(--sidebar-brand-text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Section Heading
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-section {
+    padding-top: .75rem;
+    padding-bottom: 2px;
+}
+
+.sidebar-heading {
+    padding-inline: 8px;
+
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    color:
+        color-mix(
+            in srgb,
+            var(--sidebar-muted) 82%,
+            var(--sidebar-text)
+        );
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Accordion Body
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-accordion {
+    position: relative;
+
+    gap: .25rem;
+
+    padding-inline-start: 10px;
+}
+
+.sidebar-accordion::before {
+    content: "";
+
+    position: absolute;
+
+    inset-block: 0;
+    inset-inline-start: 20px;
+
+    border-inline-start: 1px solid var(--sidebar-border);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Submenu
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-sub-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+
+    min-height: 36px;
+
+    gap: 12px;
+
+    padding: 7px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    background: transparent;
+
+    transition:
+        background-color .15s ease,
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+.sidebar-sub-link:hover {
+    background: var(--sidebar-submenu-hover-bg);
+}
+
+.sidebar-sub-title {
+    font-size: .8125rem;
+    line-height: 1.125rem;
+    font-weight: 400;
+
+    color: var(--sidebar-text);
+
+    transition:
+        color .15s ease,
+        font-weight .15s ease;
+}
+
+.sidebar-sub-link:hover .sidebar-sub-title {
+    color: var(--sidebar-brand-text);
+}
+
+.kt-menu-item.active > .sidebar-sub-link .sidebar-sub-title {
+    color: var(--sidebar-brand-text-hover);
+
+    font-weight: 600;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Submenu Bullet
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-bullet {
+    position: relative;
+
+    display: flex;
+
+    flex: 0 0 6px;
+
+    width: 6px;
+
+    inset-inline-start: -3px;
+}
+
+.sidebar-bullet::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 9999px;
+
+    transform: translateY(-50%);
+
+    background: transparent;
+
+    transition:
+        background-color .15s ease,
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.sidebar-sub-link:hover .sidebar-bullet::before {
+    background: var(--sidebar-brand-bullet);
+}
+
+.kt-menu-item.active > .sidebar-sub-link .sidebar-bullet::before {
+    background: var(--sidebar-brand-bullet);
+
+    box-shadow:
+        0 0 0 3px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-bullet) 10%,
+            transparent
+        );
+}
+
+
+/* ==========================================================================
+   SECTION 07 - ACCORDION / SUBMENU - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 08 - DARK MODE - START
+   ========================================================================== */
+
+.dark .sidebar-header {
+    background:
+        linear-gradient(
+            180deg,
+            rgb(255 255 255 / 4%) 0%,
+            transparent 100%
+        );
+}
+
+.dark .sidebar-brand-name {
+    color: var(--sidebar-text);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Dark Mode Brand
+|--------------------------------------------------------------------------
+|
+| Keep the same QR-inspired logo identity in dark mode.
+|
+*/
+
+.dark .sidebar-brand-mark {
+    background: #182026;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 0 1px
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 25%,
+            transparent
+        ),
+        0 4px 12px rgb(0 0 0 / 32%);
+}
+
+.dark .sidebar-brand-mark::before {
+    border-color: var(--sidebar-brand-primary);
+}
+
+.dark .sidebar-brand-mark::after {
+    border-color: transparent;
+}
+
+.dark .sidebar-icon-box {
+    border-color: rgb(255 255 255 / 10%);
+
+    box-shadow:
+        0 4px 12px rgb(0 0 0 / 25%);
+}
+
+.dark .sidebar-link:hover,
+.dark .sidebar-parent-link:hover {
+    background: rgb(255 255 255 / 4%);
+
+    border-color: rgb(255 255 255 / 6%);
+}
+
+.dark .kt-menu-item.active > .sidebar-link {
+    border-color: var(--sidebar-border);
+}
+
+.dark .kt-menu-item.active > .sidebar-link,
+.dark .kt-menu-item.here > .sidebar-parent-link {
+    background:
+        linear-gradient(
+            90deg,
+            color-mix(
+                in srgb,
+                var(--sidebar-brand-primary) 7%,
+                transparent
+            ) 0%,
+            color-mix(
+                in srgb,
+                var(--sidebar-brand-primary) 11%,
+                transparent
+            ) 100%
+        );
+}
+
+.dark .sidebar-sub-link:hover {
+    background: rgb(255 255 255 / 4%);
+}
+
+.dark .kt-menu-item.active > .sidebar-sub-link {
+    background:
+        color-mix(
+            in srgb,
+            var(--sidebar-brand-primary) 8%,
+            transparent
+        );
+}
+
+
+/* ==========================================================================
+   SECTION 08 - DARK MODE - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 09 - COLLAPSED SIDEBAR - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Header / Brand
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-header {
+    justify-content: center;
+
+    padding-inline: 6px;
+}
+
+.kt-sidebar-collapse .sidebar-logo {
+    justify-content: center;
+}
+
+.kt-sidebar-collapse .sidebar-brand {
+    justify-content: center;
+
+    width: auto;
+
+    gap: 0;
+}
+
+.kt-sidebar-collapse .sidebar-brand-content {
+    display: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Collapsed Brand Mark
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-brand-mark {
+    flex: 0 0 44px;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 7px;
+
+    border-width: 3px;
+    border-radius: 14px;
+}
+
+.kt-sidebar-collapse .sidebar-brand-mark::before {
+    inset: 3px;
+
+    border-width: 1.5px;
+    border-radius: 9px;
+}
+
+.kt-sidebar-collapse .sidebar-brand-mark::after {
+    inset: 5px;
+
+    border-radius: 7px;
+}
+
+.kt-sidebar-collapse .sidebar-brand-mark img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 28px;
+    max-height: 28px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Menu
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-menu {
+    align-items: center;
+}
+
+.kt-sidebar-collapse .sidebar-link,
+.kt-sidebar-collapse .sidebar-parent-link {
+    justify-content: center;
+
+    width: 46px;
+    min-width: 46px;
+
+    padding-inline: 6px;
+}
+
+.kt-sidebar-collapse .sidebar-icon-box {
+    margin-inline: 0;
+}
+
+.kt-sidebar-collapse .sidebar-title,
+.kt-sidebar-collapse .sidebar-heading,
+.kt-sidebar-collapse .sidebar-arrow {
+    display: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Active State
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .kt-menu-item.active > .sidebar-link::before,
+.kt-sidebar-collapse .kt-menu-item.here > .sidebar-parent-link::before {
+    display: none;
+}
+
+.kt-sidebar-collapse .kt-menu-item.active > .sidebar-link,
+.kt-sidebar-collapse .kt-menu-item.here > .sidebar-parent-link {
+    background: var(--sidebar-collapsed-active-bg);
+
+    border-color: var(--sidebar-collapsed-active-border);
+
+    box-shadow:
+        0 5px 14px var(--sidebar-collapsed-shadow);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Accordion
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-accordion {
+    display: none;
+}
+
+
+/* ==========================================================================
+   SECTION 09 - COLLAPSED SIDEBAR - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 10 - COLLAPSED HOVER EXPAND - START
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+
+    /*
+    |--------------------------------------------------------------------------
+    | Transitions
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell {
+        transition:
+            width .24s ease,
+            min-width .24s ease,
+            max-width .24s ease,
+            box-shadow .24s ease;
+    }
+
+    .kt-wrapper {
+        transition:
+            padding-inline-start .24s ease;
+    }
+
+    .kt-header {
+        transition:
+            inset-inline-start .24s ease;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Expand
+    |--------------------------------------------------------------------------
+    */
+
+    .kt-sidebar-collapse .sidebar-shell:hover,
+    .demo1.kt-sidebar-collapse .kt-sidebar:hover:not(.animating) {
+        width: var(--sidebar-default-width, 280px) !important;
+
+        min-width: var(--sidebar-default-width, 280px) !important;
+
+        max-width: var(--sidebar-default-width, 280px) !important;
+
+        overflow: visible;
+
+        box-shadow:
+            -8px 0 28px rgb(15 23 42 / 7%),
+            0 4px 16px rgb(15 23 42 / 4%);
+    }
+
+    .demo1.kt-sidebar-collapse:has(.sidebar-shell:hover) {
+        --sidebar-width: var(--sidebar-default-width, 280px);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Content Padding
+    |--------------------------------------------------------------------------
+    */
+
+    .kt-sidebar-collapse .sidebar-shell:hover .sidebar-scrollable {
+        padding-inline-start: 1.25rem;
+        padding-inline-end: .75rem;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Restore Header
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-header {
+    justify-content: flex-start;
+
+    padding-inline: 14px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-logo {
+    justify-content: flex-start;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand {
+    justify-content: flex-start;
+
+    width: 100%;
+
+    gap: 10px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand-content {
+    display: flex;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Restore Logo
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand-mark {
+    flex: 0 0 52px;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 8px;
+
+    border-width: 4px;
+    border-radius: 16px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand-mark::before {
+    inset: 4px;
+
+    border-width: 2px;
+    border-radius: 10px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand-mark::after {
+    inset: 6px;
+
+    border-radius: 8px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-brand-mark img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 34px;
+    max-height: 34px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Restore Menu
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-menu {
+    align-items: stretch;
+
+    width: 100%;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-link,
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-parent-link {
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 5px 8px;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-title,
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-heading {
+    display: block;
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-arrow {
+    display: inline-flex;
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-icon-box {
+    margin-inline: 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Restore Accordion
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-accordion {
+    display: none;
+}
+
+.kt-sidebar-collapse
+.sidebar-shell:hover
+.kt-menu-item.show > .sidebar-accordion,
+
+.kt-sidebar-collapse
+.sidebar-shell:hover
+.kt-menu-item.here > .sidebar-accordion {
+    display: flex;
+}
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-accordion {
+    flex-direction: column;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Restore Active Indicator
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse
+.sidebar-shell:hover
+.kt-menu-item.active > .sidebar-link::before {
+    display: block !important;
+}
+
+.kt-sidebar-collapse
+.sidebar-shell:hover
+.kt-menu-item.here > .sidebar-parent-link::before {
+    display: block !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Text Appearance
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-title,
+.kt-sidebar-collapse .sidebar-heading,
+.kt-sidebar-collapse .sidebar-arrow,
+.kt-sidebar-collapse .sidebar-brand-content {
+    transition:
+        opacity .15s ease,
+        visibility .15s ease;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Toggle
+|--------------------------------------------------------------------------
+*/
+
+.kt-sidebar-collapse .sidebar-shell:hover .sidebar-toggle {
+    z-index: 50;
+}
+
+
+/* ==========================================================================
+   SECTION 10 - COLLAPSED HOVER EXPAND - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 11 - MOBILE - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Drawer
+|--------------------------------------------------------------------------
+*/
+
+.sidebar-shell.kt-drawer .sidebar-header {
+    display: flex;
+
+    min-height: 72px;
+
+    padding: 9px 12px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-logo {
+    width: 100%;
+    min-width: 0;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand {
+    width: 100%;
+    min-width: 0;
+
+    gap: 10px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-mark {
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 7px;
+
+    border-width: 3px;
+    border-radius: 14px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-mark::before {
+    inset: 3px;
+
+    border-width: 1.5px;
+    border-radius: 9px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-mark::after {
+    inset: 5px;
+
+    border-radius: 7px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-mark img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 30px;
+    max-height: 30px;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-content {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+.sidebar-shell.kt-drawer .sidebar-brand-name,
+.sidebar-shell.kt-drawer .sidebar-brand-subtitle {
+    width: 100%;
+    max-width: 180px;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small Mobile
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 479px) {
+    .sidebar-shell.kt-drawer .sidebar-header {
+        min-height: 68px;
+
+        padding: 8px 10px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand {
+        gap: 8px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-mark {
+        flex: 0 0 42px;
+
+        width: 42px;
+        height: 42px;
+
+        padding: 6px;
+
+        border-width: 3px;
+        border-radius: 13px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-mark::before {
+        inset: 3px;
+
+        border-width: 1px;
+        border-radius: 8px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-mark::after {
+        inset: 5px;
+
+        border-radius: 6px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-mark img {
+        max-width: 27px;
+        max-height: 27px;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-name {
+        max-width: 150px;
+
+        font-size: .875rem;
+    }
+
+    .sidebar-shell.kt-drawer .sidebar-brand-subtitle {
+        max-width: 150px;
+
+        font-size: .6875rem;
+    }
+}
+
+
+/* ==========================================================================
+   SECTION 11 - MOBILE - END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECTION 12 - DIRECTION / SUPPORT - START
+   ========================================================================== */
+
+/*
+|--------------------------------------------------------------------------
+| RTL
+|--------------------------------------------------------------------------
+*/
+
+[dir="rtl"] .sidebar-toggle {
+    transform: translate(50%, -50%);
+}
+
+[dir="rtl"] .sidebar-toggle-icon {
+    transform: rotate(180deg);
+}
+
+[dir="rtl"] .kt-sidebar-collapse .sidebar-toggle-icon {
+    transform: rotate(0deg);
+}
+
+[dir="rtl"] .sidebar-brand {
+    direction: rtl;
+}
+
+[dir="rtl"] .sidebar-brand-content {
+    text-align: right;
+}
+
+[dir="rtl"] .sidebar-brand-name,
+[dir="rtl"] .sidebar-brand-subtitle {
+    direction: rtl;
+}
+
+[dir="rtl"] .sidebar-bullet {
+    inset-inline-start: 0;
+}
+
+[dir="rtl"] .sidebar-bullet::before {
+    transform: translate(50%, -50%);
+}
+
+[dir="rtl"] .kt-menu-item.active > .sidebar-link::before,
+[dir="rtl"] .kt-menu-item.here > .sidebar-parent-link::before {
+    border-radius: 5px 0 0 5px;
+}
+
+[dir="rtl"] .kt-menu-item.active > .sidebar-sub-link::before {
+    border-radius: 999px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| LTR
+|--------------------------------------------------------------------------
+*/
+
+[dir="ltr"] .sidebar-brand-content {
+    text-align: left;
+}
+
+[dir="ltr"] .kt-menu-item.active > .sidebar-link::before,
+[dir="ltr"] .kt-menu-item.here > .sidebar-parent-link::before {
+    border-radius: 0 5px 5px 0;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Color Mix Fallback
+|--------------------------------------------------------------------------
+*/
+
+@supports not (background: color-mix(in srgb, black 50%, white)) {
+    .sidebar-link:hover,
+    .sidebar-parent-link:hover,
+    .sidebar-sub-link:hover {
+        background: var(--sidebar-accent);
+    }
+}
+
+
+/* ==========================================================================
+   SECTION 12 - DIRECTION / SUPPORT - END
+   ========================================================================== */
+
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Sidebar / Drawer Fix
+|--------------------------------------------------------------------------
+| data-kt-drawer="true" enables the component; it does NOT mean it is open.
+| Only .kt-drawer-open / .open may reveal the drawer.
+*/
+
+@media (max-width: 1023px) {
+
+    /* Keep the drawer mounted, but fully hidden until it opens. */
+    #sidebar.sidebar-shell {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        z-index: 110 !important;
+
+        display: flex;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        margin: 0;
+        background: var(--sidebar-bg);
+        box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateX(100%) !important; /* default RTL */
+
+        transition:
+            transform .3s ease,
+            opacity .3s ease,
+            visibility .3s ease !important;
+    }
+
+    html[dir="ltr"] #sidebar.sidebar-shell,
+    [dir="ltr"] #sidebar.sidebar-shell {
+        left: 0 !important;
+        right: auto !important;
+        transform: translateX(-100%) !important;
+    }
+
+    html[dir="rtl"] #sidebar.sidebar-shell,
+    [dir="rtl"] #sidebar.sidebar-shell {
+        right: 0 !important;
+        left: auto !important;
+        transform: translateX(100%) !important;
+    }
+
+    /* The actual opened state, not the configuration attribute. */
+    #sidebar.sidebar-shell.kt-drawer-open,
+    #sidebar.sidebar-shell.kt-drawer.open,
+    html[dir="rtl"] #sidebar.sidebar-shell.kt-drawer-open,
+    html[dir="ltr"] #sidebar.sidebar-shell.kt-drawer-open,
+    html[dir="rtl"] #sidebar.sidebar-shell.kt-drawer.open,
+    html[dir="ltr"] #sidebar.sidebar-shell.kt-drawer.open,
+    [dir="rtl"] #sidebar.sidebar-shell.kt-drawer-open,
+    [dir="ltr"] #sidebar.sidebar-shell.kt-drawer-open,
+    [dir="rtl"] #sidebar.sidebar-shell.kt-drawer.open,
+    [dir="ltr"] #sidebar.sidebar-shell.kt-drawer.open {
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translateX(0) !important;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Prevent Desktop Collapse Rules
+    |--------------------------------------------------------------------------
+    */
+
+    .kt-sidebar-collapse .sidebar-shell {
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Disable Desktop Hover Expansion
+    |--------------------------------------------------------------------------
+    */
+
+    .kt-sidebar-collapse .sidebar-shell:hover {
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Full Mobile Header
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-header,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-header {
+        display: flex;
+
+        justify-content: flex-start;
+
+        min-height: 72px;
+
+        padding: 9px 12px;
+    }
+
+    .sidebar-shell .sidebar-logo,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-logo {
+        justify-content: flex-start;
+
+        width: 100%;
+    }
+
+    .sidebar-shell .sidebar-brand,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-brand {
+        justify-content: flex-start;
+
+        width: 100%;
+
+        gap: 10px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Always Show Brand Text On Mobile Drawer
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-brand-content,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-brand-content {
+        display: flex;
+
+        flex: 1 1 auto;
+
+        min-width: 0;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mobile Logo
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-brand-mark,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-brand-mark {
+        flex: 0 0 46px;
+
+        width: 46px;
+        height: 46px;
+
+        padding: 7px;
+
+        border-width: 3px;
+        border-radius: 14px;
+    }
+
+    .sidebar-shell .sidebar-brand-mark img,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-brand-mark img {
+        width: 100%;
+        height: 100%;
+
+        max-width: 30px;
+        max-height: 30px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Full Menu On Mobile
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-menu,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-menu {
+        align-items: stretch;
+
+        width: 100%;
+    }
+
+    .sidebar-shell .sidebar-link,
+    .sidebar-shell .sidebar-parent-link,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-link,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-parent-link {
+        justify-content: flex-start;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 5px 8px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Show Menu Text
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-title,
+    .sidebar-shell .sidebar-heading,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-title,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-heading {
+        display: block;
+
+        opacity: 1;
+
+        visibility: visible;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Show Menu Arrows
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-shell .sidebar-arrow,
+    .kt-sidebar-collapse .sidebar-shell .sidebar-arrow {
+        display: inline-flex;
+
+        opacity: 1;
+
+        visibility: visible;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Accordion
+    |--------------------------------------------------------------------------
+    */
+
+    .kt-sidebar-collapse
+    .sidebar-shell
+    .kt-menu-item.show > .sidebar-accordion,
+
+    .kt-sidebar-collapse
+    .sidebar-shell
+    .kt-menu-item.here > .sidebar-accordion {
+        display: flex;
+
+        flex-direction: column;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Hide Desktop Toggle
+    |--------------------------------------------------------------------------
+    */
+
+    .sidebar-toggle {
+        display: none !important;
+    }
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Small Mobile
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 479px) {
+    .sidebar-shell {
+        width: min(280px, calc(100vw - 48px)) !important;
+        min-width: min(280px, calc(100vw - 48px)) !important;
+        max-width: min(280px, calc(100vw - 48px)) !important;
+    }
+
+    .kt-sidebar-collapse .sidebar-shell,
+    .kt-sidebar-collapse .sidebar-shell:hover {
+        width: min(280px, calc(100vw - 48px)) !important;
+        min-width: min(280px, calc(100vw - 48px)) !important;
+        max-width: min(280px, calc(100vw - 48px)) !important;
+    }
+}

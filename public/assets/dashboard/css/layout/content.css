@@ -1,0 +1,124 @@
+/*
+|--------------------------------------------------------------------------
+| Application Content Layout
+|--------------------------------------------------------------------------
+*/
+
+.app-page-content {
+    width: 100%;
+
+    flex: 1 0 auto;
+
+    min-width: 0;
+    max-width: none;
+
+    background: var(--app-page-background);
+}
+
+.kt-wrapper {
+    min-width: 0;
+    max-width: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Main Dashboard
+|--------------------------------------------------------------------------
+*/
+
+.app-page-content-home {
+    background: var(--app-page-background);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Main Content
+|--------------------------------------------------------------------------
+*/
+
+main.grow {
+    padding-bottom: 32px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Inner Pages
+|--------------------------------------------------------------------------
+*/
+
+.app-page-content-inner {
+    background: var(--app-page-background);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Inner Pages - Full Width
+|--------------------------------------------------------------------------
+*/
+
+.app-page-content-inner #content {
+    width: 100%;
+
+    min-width: 0;
+    max-width: none;
+}
+
+.app-page-content-inner .kt-container-fixed {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin-inline: 0 !important;
+
+    padding-inline: 24px !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Sub Page Header - Full Width
+|--------------------------------------------------------------------------
+*/
+
+#header #headerContainer.kt-container-fixed {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin-inline: 0 !important;
+
+    padding-inline: 24px !important;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Responsive Gutters
+|--------------------------------------------------------------------------
+*/
+
+@media (min-width: 1600px) {
+
+    .app-page-content-inner .kt-container-fixed,
+    #header #headerContainer.kt-container-fixed {
+        padding-inline: 30px !important;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .app-page-content-inner .kt-container-fixed,
+    #header #headerContainer.kt-container-fixed {
+        padding-inline: 20px !important;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .app-page-content-inner .kt-container-fixed,
+    #header #headerContainer.kt-container-fixed {
+        padding-inline: 14px !important;
+    }
+}
