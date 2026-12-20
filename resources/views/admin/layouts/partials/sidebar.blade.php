@@ -14,6 +14,46 @@
                     'active' => ['admin.users.*'],
                     'route' => 'admin.users.index',
                 ],
+                [
+                    'title' => 'التجار',
+                    'icon' => 'ki-shop',
+                    'color' => 'sidebar-icon-violet',
+                    'active' => ['admin.merchants.*'],
+                    'route' => 'admin.merchants.index',
+                ],
+            ],
+        ],
+        [
+            'title' => 'المالية',
+            'menus' => [
+                [
+                    'title' => 'الحسابات المالية',
+                    'icon' => 'ki-wallet',
+                    'color' => 'sidebar-icon-emerald',
+                    'active' => ['admin.financial.accounts.*'],
+                    'route' => 'admin.financial.accounts.index',
+                ],
+                [
+                    'title' => 'الإيرادات والمصروفات',
+                    'icon' => 'ki-dollar',
+                    'color' => 'sidebar-icon-blue',
+                    'active' => ['admin.financial.transactions.*'],
+                    'route' => 'admin.financial.transactions.index',
+                ],
+                [
+                    'title' => 'التصنيفات المالية',
+                    'icon' => 'ki-category',
+                    'color' => 'sidebar-icon-amber',
+                    'active' => ['admin.financial.categories.*'],
+                    'route' => 'admin.financial.categories.index',
+                ],
+                [
+                    'title' => 'الفترات المالية',
+                    'icon' => 'ki-calendar-2',
+                    'color' => 'sidebar-icon-indigo',
+                    'active' => ['admin.financial.periods.*'],
+                    'route' => 'admin.financial.periods.index',
+                ],
             ],
         ],
     ];

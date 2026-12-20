@@ -46,6 +46,12 @@ class GuardAuthService
             ]);
         }
 
+        if ($user instanceof \App\Models\Merchant && $user->status !== \App\Enums\Merchant\MerchantStatusEnum::ACTIVE) {
+            throw ValidationException::withMessages([
+                'identifier' => ['حساب التاجر (' . $user->status->label() . ') ولا يمكنه تسجيل الدخول حالياً.'],
+            ]);
+        }
+
         Auth::guard($guard)->login($user, $remember);
         $request->session()->regenerate();
     }

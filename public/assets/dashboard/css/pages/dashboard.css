@@ -1,0 +1,56 @@
+.fe-hero-banner {
+    background: linear-gradient(125deg, #0b132b 0%, #162044 58%, #4d1f14 100%);
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.fe-hero-banner::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.fe-card {
+    background: #fff;
+    border: 1px solid #eef0f4;
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.fe-kpi-tile {
+    background: #fafbfc;
+    border: 1px solid #eef0f4;
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.fe-kpi-tile:hover {
+    border-color: #ff6b35;
+    transform: translateY(-1px);
+}
+
+.fe-filter-pill {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.fe-filter-pill.is-active {
+    background: #ff6b35;
+    color: #fff;
+}

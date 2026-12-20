@@ -9,22 +9,7 @@
     <link href="{{ asset('assets/auth/vendors/keenicons/styles.bundle.css') }}" rel="stylesheet" />
     <link href="{{ asset('assets/auth/css/styles.css') }}" rel="stylesheet" />
     <link href="{{ asset('assets/auth/css/login.css') }}" rel="stylesheet" />
-
-    <style>
-        :root {
-            --auth-primary: #ff6b35;
-            --auth-secondary: #0b132b;
-            --auth-accent: #f97316;
-        }
-        .auth-showcase {
-            background-color: #0b132b;
-        }
-        .auth-brand-logo img {
-            max-height: 52px;
-            width: auto;
-            object-fit: contain;
-        }
-    </style>
+    <link href="{{ asset('assets/auth/css/fathallah-auth.css') }}?v={{ file_exists(public_path('assets/auth/css/fathallah-auth.css')) ? filemtime(public_path('assets/auth/css/fathallah-auth.css')) : '1' }}" rel="stylesheet" />
 </head>
 <body class="auth-page">
 

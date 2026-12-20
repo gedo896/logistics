@@ -12,7 +12,7 @@ class MultiGuardSeeder extends Seeder
     public function run(): void
     {
         Admin::updateOrCreate(
-            ['email' => 'admin@fathallahexpress.com'],
+            ['email' => 'admin@admin.com'],
             [
                 'name' => 'أدمن النظام',
                 'username' => 'admin',
@@ -26,13 +26,17 @@ class MultiGuardSeeder extends Seeder
         Merchant::updateOrCreate(
             ['email' => 'merchant@fathallahexpress.com'],
             [
+                'merchant_code' => 'M-1001',
                 'name' => 'تاجر تجريبي',
                 'username' => 'merchant',
                 'store_name' => 'متجر رواياتي',
+                'contact_person' => 'تاجر تجريبي',
                 'phone' => '01000000002',
                 'address' => 'القاهرة - مدينة نصر',
                 'balance' => 1840.00,
+                'status' => \App\Enums\Merchant\MerchantStatusEnum::ACTIVE->value,
                 'is_active' => true,
+                'approved_at' => now(),
                 'password' => 'password',
             ]
         );

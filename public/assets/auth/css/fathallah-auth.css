@@ -1,0 +1,20 @@
+:root {
+    --auth-primary: #ff6b35;
+    --auth-secondary: #0b132b;
+    --auth-accent: #f97316;
+}
+
+.auth-showcase {
+    background-color: #0b132b;
+}
+
+.auth-brand-logo img {
+    max-height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+.auth-showcase-slogan-image img {
+    max-height: 46px;
+    width: auto;
+}
